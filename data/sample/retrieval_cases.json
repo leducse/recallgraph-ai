@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "case_id": "fire-burn-risk",
+      "query": "portable battery fire burn overheat power bank",
+      "expected_record_ids": ["cpsc:DEMO-CPSC-1001"],
+      "source_filters": [],
+      "top_k": 5
+    },
+    {
+      "case_id": "undeclared-allergen-risk",
+      "query": "granola undeclared peanuts allergen recall",
+      "expected_record_ids": ["openfda_food:DEMO-FDA-FOOD-2001"],
+      "source_filters": ["openfda_food"],
+      "top_k": 5
+    },
+    {
+      "case_id": "medical-device-battery-risk",
+      "query": "infusion pump battery failure therapy interruption",
+      "expected_record_ids": ["openfda_device:DEMO-FDA-DEVICE-3001"],
+      "source_filters": ["openfda_device"],
+      "top_k": 5
+    },
+    {
+      "case_id": "vehicle-recall-risk",
+      "query": "vehicle rear suspension control arm crash risk",
+      "expected_record_ids": ["nhtsa:DEMO-NHTSA-4001"],
+      "source_filters": ["nhtsa"],
+      "top_k": 5
+    }
+  ]
+}

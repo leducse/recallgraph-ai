@@ -1,0 +1,28 @@
+{
+  "RecallID": "DEMO-CPSC-1001",
+  "Title": "DemoPower Portable Power Banks Recalled Due to Fire and Burn Hazards",
+  "Manufacturer": "DemoPower Electronics",
+  "RecallType": "consumer product safety recall",
+  "RecallDate": "2025-10-08",
+  "URL": "https://example.local/cpsc/demo-power",
+  "Description": "The lithium-ion battery in the portable power bank can overheat, posing fire and burn hazards to consumers.",
+  "Remedy": "Consumers should stop using the product and contact the firm for a refund or replacement.",
+  "Products": [
+    {
+      "Name": "DemoPower 10000 Portable Power Bank",
+      "Category": "consumer electronics"
+    }
+  ],
+  "Hazards": [
+    {
+      "Name": "fire"
+    },
+    {
+      "Name": "burn"
+    },
+    {
+      "Name": "overheat"
+    }
+  ]
+}
+

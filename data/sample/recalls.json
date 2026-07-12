@@ -1,0 +1,85 @@
+{
+  "records": [
+    {
+      "source": "cpsc",
+      "source_id": "DEMO-CPSC-1001",
+      "title": "DemoPower Portable Power Banks Recalled Due to Fire and Burn Hazards",
+      "organization": "DemoPower Electronics",
+      "product_names": ["DemoPower 10000 Portable Power Bank"],
+      "categories": ["consumer electronics", "portable battery"],
+      "hazards": ["fire", "burn", "overheat"],
+      "recall_class": "consumer product safety recall",
+      "event_date": "2025-10-08",
+      "url": "https://example.local/cpsc/demo-power",
+      "description": "The lithium-ion battery in the portable power bank can overheat, posing fire and burn hazards to consumers. Incident reports mention smoke, melting, and minor burn injuries.",
+      "remedy": "Consumers should stop using the product, unplug it from charging equipment, and contact the firm for a refund or replacement.",
+      "distribution": "Sold online and through national retailers in the United States.",
+      "images": ["https://example.local/images/demo-power-bank.jpg"],
+      "metadata": {
+        "fixture_type": "synthetic-public-api-shape",
+        "task_links": ["document-question-answering", "text-classification", "image-classification"]
+      }
+    },
+    {
+      "source": "openfda_food",
+      "source_id": "DEMO-FDA-FOOD-2001",
+      "title": "Granola Recalled Because of Undeclared Peanuts",
+      "organization": "North Valley Foods",
+      "product_names": ["Crunchy Trails Maple Granola"],
+      "categories": ["food", "allergen"],
+      "hazards": ["undeclared peanuts", "allergen", "Class I"],
+      "recall_class": "Class I",
+      "event_date": "2025-09-12",
+      "url": "https://example.local/openfda/granola",
+      "description": "The product contains undeclared peanuts. People with a peanut allergy or severe sensitivity risk serious or life-threatening allergic reaction if they consume the product.",
+      "remedy": "Retailers should remove affected lots from sale and consumers should return the product for a refund.",
+      "distribution": "Distributed to grocery retailers in multiple states.",
+      "images": [],
+      "metadata": {
+        "fixture_type": "synthetic-public-api-shape",
+        "task_links": ["text-classification", "table-question-answering"]
+      }
+    },
+    {
+      "source": "openfda_device",
+      "source_id": "DEMO-FDA-DEVICE-3001",
+      "title": "Infusion Pump Battery Failure Field Correction",
+      "organization": "CardioFlow Medical",
+      "product_names": ["CardioFlow Home Infusion Pump"],
+      "categories": ["medical device", "infusion pump"],
+      "hazards": ["battery failure", "therapy interruption", "Class II"],
+      "recall_class": "Class II",
+      "event_date": "2025-08-22",
+      "url": "https://example.local/openfda/infusion-pump",
+      "description": "The rechargeable battery can fail earlier than expected, causing therapy interruption. The firm issued a field correction and patient notification.",
+      "remedy": "Inspect battery age, replace affected battery packs, and confirm patients have backup therapy guidance.",
+      "distribution": "Distributed to home-care providers and specialty pharmacies.",
+      "images": [],
+      "metadata": {
+        "fixture_type": "synthetic-public-api-shape",
+        "task_links": ["document-question-answering", "summarization"]
+      }
+    },
+    {
+      "source": "nhtsa",
+      "source_id": "DEMO-NHTSA-4001",
+      "title": "Rearview Camera Display May Fail",
+      "organization": "Example Motors",
+      "product_names": ["2025 Example Motors Atlas"],
+      "categories": ["vehicle", "rearview camera"],
+      "hazards": ["display failure", "crash risk"],
+      "recall_class": "vehicle safety recall",
+      "event_date": "2025-07-18",
+      "url": "https://example.local/nhtsa/rearview-camera",
+      "description": "The rearview camera display can intermittently fail when the vehicle is shifted into reverse, reducing driver visibility and increasing crash risk.",
+      "remedy": "Dealers will update the camera control software at no charge.",
+      "distribution": "Affected vehicles sold through franchised dealers.",
+      "images": [],
+      "metadata": {
+        "fixture_type": "synthetic-public-api-shape",
+        "task_links": ["time-series-forecasting", "graph-machine-learning"]
+      }
+    }
+  ]
+}
+

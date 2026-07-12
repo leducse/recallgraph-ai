@@ -1,0 +1,69 @@
+flowchart LR
+  analyst["Analyst / Reviewer"]
+
+  subgraph sources["Public Safety Sources"]
+    cpsc["CPSC recalls"]
+    fda["openFDA food + device"]
+    nhtsa["NHTSA recalls"]
+  end
+
+  subgraph ingestion["Ingestion + Normalization"]
+    adapters["Source adapters<br/>URL builders + fixtures"]
+    backfill["Idempotent backfill<br/>raw payloads + run history"]
+    records["Normalized RecallRecord<br/>evidence chunks"]
+  end
+
+  subgraph storage["Storage Targets"]
+    sqlite[("SQLite local repo")]
+    pgvector[("Postgres + pgvector<br/>production path")]
+  end
+
+  subgraph rag["RAG + Agent Workflow"]
+    retrieval["Hybrid retrieval<br/>similarity + ranking"]
+    agents["Planner - Retriever - Verifier<br/>Risk scorer - Report writer"]
+    brief["Cited risk brief<br/>traceable evidence"]
+  end
+
+  subgraph ops["Evaluation + LLMOps"]
+    evals["Retrieval, answer,<br/>faithfulness evals"]
+    traces["Trace envelopes<br/>JSONL spans"]
+    readiness["Readiness, performance,<br/>audit, recovery gates"]
+  end
+
+  subgraph interface["Review Surfaces"]
+    api["JSON API + /workbench"]
+    bundle["Portfolio review bundle"]
+    ci["GitHub Actions<br/>make validate"]
+  end
+
+  cpsc --> adapters
+  fda --> adapters
+  nhtsa --> adapters
+  adapters --> backfill --> records
+  records --> sqlite
+  records -. optional scale path .-> pgvector
+  sqlite --> retrieval
+  pgvector -. parity target .-> retrieval
+  retrieval --> agents --> brief
+  brief --> api --> analyst
+  brief --> bundle --> analyst
+  agents --> traces
+  retrieval --> evals
+  brief --> evals
+  sqlite --> readiness
+  traces --> readiness
+  evals --> ci
+  readiness --> ci
+
+  classDef source fill:#e0f2fe,stroke:#0284c7,color:#0f172a
+  classDef ingest fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef store fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef rag fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+  classDef ops fill:#fee2e2,stroke:#dc2626,color:#0f172a
+  classDef surface fill:#cffafe,stroke:#0891b2,color:#0f172a
+  class cpsc,fda,nhtsa source
+  class adapters,backfill,records ingest
+  class sqlite,pgvector store
+  class retrieval,agents,brief rag
+  class evals,traces,readiness ops
+  class api,bundle,ci,analyst surface

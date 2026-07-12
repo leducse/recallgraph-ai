@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">RecallGraph AI Architecture</title>
+  <desc id="desc">Architecture diagram showing public safety sources flowing through ingestion, storage, RAG agents, evaluation gates, and review surfaces.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#67e8f9"/>
+    </marker>
+    <marker id="arrowMuted" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .title { fill: #f8fafc; font: 700 30px Inter, Arial, sans-serif; }
+      .subtitle { fill: #94a3b8; font: 500 15px Inter, Arial, sans-serif; }
+      .group-title { fill: #e2e8f0; font: 700 15px Inter, Arial, sans-serif; }
+      .label { fill: #f8fafc; font: 700 14px Inter, Arial, sans-serif; }
+      .small { fill: #cbd5e1; font: 500 12px Inter, Arial, sans-serif; }
+      .tiny { fill: #94a3b8; font: 500 11px Inter, Arial, sans-serif; }
+      .lane { fill: rgba(15, 23, 42, 0.86); stroke: #334155; stroke-width: 1.5; rx: 18; }
+      .node { fill: #0f2744; stroke: #22d3ee; stroke-width: 1.6; rx: 12; filter: url(#shadow); }
+      .node-green { fill: #0f2f2a; stroke: #34d399; stroke-width: 1.6; rx: 12; filter: url(#shadow); }
+      .node-amber { fill: #3b2a11; stroke: #f59e0b; stroke-width: 1.6; rx: 12; filter: url(#shadow); }
+      .node-purple { fill: #2e1b4b; stroke: #a78bfa; stroke-width: 1.6; rx: 12; filter: url(#shadow); }
+      .node-red { fill: #3a1d25; stroke: #fb7185; stroke-width: 1.6; rx: 12; filter: url(#shadow); }
+      .edge { fill: none; stroke: #67e8f9; stroke-width: 2.4; marker-end: url(#arrow); }
+      .edge-muted { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 7; marker-end: url(#arrowMuted); }
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text x="600" y="50" text-anchor="middle" class="title">RecallGraph AI Production-Style Architecture</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Public recall data to cited risk briefs, eval gates, trace artifacts, and GitHub-ready validation</text>
+
+  <rect x="40" y="120" width="180" height="430" class="lane"/>
+  <text x="130" y="150" text-anchor="middle" class="group-title">Public Sources</text>
+  <rect x="70" y="185" width="120" height="64" class="node"/>
+  <text x="130" y="211" text-anchor="middle" class="label">CPSC</text>
+  <text x="130" y="230" text-anchor="middle" class="small">recalls</text>
+  <rect x="70" y="285" width="120" height="64" class="node"/>
+  <text x="130" y="310" text-anchor="middle" class="label">openFDA</text>
+  <text x="130" y="329" text-anchor="middle" class="small">food + device</text>
+  <rect x="70" y="385" width="120" height="64" class="node"/>
+  <text x="130" y="411" text-anchor="middle" class="label">NHTSA</text>
+  <text x="130" y="430" text-anchor="middle" class="small">recalls</text>
+
+  <rect x="260" y="120" width="220" height="430" class="lane"/>
+  <text x="370" y="150" text-anchor="middle" class="group-title">Ingestion + Normalization</text>
+  <rect x="300" y="180" width="140" height="74" class="node-green"/>
+  <text x="370" y="207" text-anchor="middle" class="label">Adapters</text>
+  <text x="370" y="228" text-anchor="middle" class="small">URL builders</text>
+  <text x="370" y="244" text-anchor="middle" class="tiny">fixtures + contracts</text>
+  <rect x="300" y="298" width="140" height="82" class="node-green"/>
+  <text x="370" y="326" text-anchor="middle" class="label">Backfill Drill</text>
+  <text x="370" y="347" text-anchor="middle" class="small">idempotent reruns</text>
+  <text x="370" y="364" text-anchor="middle" class="tiny">raw payloads + history</text>
+  <rect x="300" y="425" width="140" height="74" class="node-green"/>
+  <text x="370" y="452" text-anchor="middle" class="label">RecallRecord</text>
+  <text x="370" y="473" text-anchor="middle" class="small">normalized chunks</text>
+
+  <rect x="520" y="120" width="180" height="430" class="lane"/>
+  <text x="610" y="150" text-anchor="middle" class="group-title">Storage</text>
+  <rect x="550" y="210" width="120" height="74" class="node-amber"/>
+  <text x="610" y="238" text-anchor="middle" class="label">SQLite</text>
+  <text x="610" y="259" text-anchor="middle" class="small">local repo</text>
+  <rect x="550" y="360" width="120" height="82" class="node-amber"/>
+  <text x="610" y="388" text-anchor="middle" class="label">Postgres</text>
+  <text x="610" y="409" text-anchor="middle" class="small">pgvector path</text>
+  <text x="610" y="426" text-anchor="middle" class="tiny">Docker parity</text>
+
+  <rect x="740" y="120" width="220" height="430" class="lane"/>
+  <text x="850" y="150" text-anchor="middle" class="group-title">RAG + Agents</text>
+  <rect x="780" y="180" width="140" height="74" class="node-purple"/>
+  <text x="850" y="207" text-anchor="middle" class="label">Hybrid Retrieval</text>
+  <text x="850" y="228" text-anchor="middle" class="small">similarity + rank</text>
+  <rect x="780" y="298" width="140" height="82" class="node-purple"/>
+  <text x="850" y="324" text-anchor="middle" class="label">Agent Workflow</text>
+  <text x="850" y="345" text-anchor="middle" class="small">plan, retrieve, verify</text>
+  <text x="850" y="362" text-anchor="middle" class="tiny">score + write</text>
+  <rect x="780" y="425" width="140" height="74" class="node-purple"/>
+  <text x="850" y="452" text-anchor="middle" class="label">Risk Brief</text>
+  <text x="850" y="473" text-anchor="middle" class="small">cited evidence</text>
+
+  <rect x="1000" y="120" width="160" height="430" class="lane"/>
+  <text x="1080" y="150" text-anchor="middle" class="group-title">Quality + Review</text>
+  <rect x="1025" y="185" width="110" height="72" class="node-red"/>
+  <text x="1080" y="213" text-anchor="middle" class="label">Evals</text>
+  <text x="1080" y="234" text-anchor="middle" class="small">retrieval</text>
+  <text x="1080" y="249" text-anchor="middle" class="tiny">faithfulness</text>
+  <rect x="1025" y="305" width="110" height="72" class="node-red"/>
+  <text x="1080" y="333" text-anchor="middle" class="label">LLMOps</text>
+  <text x="1080" y="354" text-anchor="middle" class="small">traces + spans</text>
+  <rect x="1025" y="425" width="110" height="72" class="node"/>
+  <text x="1080" y="453" text-anchor="middle" class="label">Surfaces</text>
+  <text x="1080" y="474" text-anchor="middle" class="small">API, bundle, CI</text>
+
+  <path d="M190 217 C225 217 260 217 300 217" class="edge"/>
+  <path d="M190 317 C225 317 260 247 300 217" class="edge"/>
+  <path d="M190 417 C225 417 260 247 300 217" class="edge"/>
+  <path d="M370 254 L370 298" class="edge"/>
+  <path d="M370 380 L370 425" class="edge"/>
+  <path d="M440 462 C478 462 510 247 550 247" class="edge"/>
+  <path d="M440 462 C478 462 510 401 550 401" class="edge-muted"/>
+  <path d="M670 247 C712 247 738 217 780 217" class="edge"/>
+  <path d="M670 401 C712 401 738 217 780 217" class="edge-muted"/>
+  <path d="M850 254 L850 298" class="edge"/>
+  <path d="M850 380 L850 425" class="edge"/>
+  <path d="M920 462 C970 462 985 461 1025 461" class="edge"/>
+  <path d="M920 217 C970 217 985 221 1025 221" class="edge"/>
+  <path d="M920 339 C970 339 985 341 1025 341" class="edge"/>
+
+  <rect x="195" y="594" width="810" height="72" rx="16" fill="#0b1220" stroke="#334155" stroke-width="1.5"/>
+  <text x="600" y="622" text-anchor="middle" class="label">Validated local baseline</text>
+  <text x="600" y="646" text-anchor="middle" class="small">85 tests passing, 4 / 4 source fixture coverage, idempotent backfill, audit/recovery/readiness gates, optional Docker pgvector parity</text>
+</svg>

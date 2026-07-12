@@ -1,0 +1,13 @@
+{
+  "recall_number": "DEMO-FDA-DEVICE-3001",
+  "event_id": "DEMO-FDA-DEVICE-EVENT-3001",
+  "recalling_firm": "CardioFlow Medical",
+  "classification": "Class II",
+  "report_date": "20250822",
+  "recall_initiation_date": "20250815",
+  "product_description": "CardioFlow Home Infusion Pump",
+  "reason_for_recall": "The rechargeable battery can fail earlier than expected, causing therapy interruption. The firm issued a field correction and patient notification.",
+  "voluntary_mandated": "Voluntary: Firm initiated",
+  "status": "Ongoing",
+  "distribution_pattern": "Distributed to home-care providers and specialty pharmacies."
+}

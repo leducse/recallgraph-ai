@@ -1,0 +1,14 @@
+{
+  "NHTSACampaignNumber": "DEMO-NHTSA-4001",
+  "Manufacturer": "Example Motors",
+  "Make": "Example Motors",
+  "Model": "Atlas",
+  "ModelYear": "2025",
+  "Component": "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+  "ReportReceivedDate": "2025-07-18",
+  "Summary": "The rearview camera display can intermittently fail when the vehicle is shifted into reverse.",
+  "Consequence": "Reduced rear visibility can increase the risk of a crash.",
+  "Remedy": "Dealers will update the camera control software at no charge.",
+  "Notes": "Owners may contact customer service for additional recall details."
+}
+

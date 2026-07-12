@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: recallgraph-postgres
+    environment:
+      POSTGRES_DB: recallgraph
+      POSTGRES_USER: recallgraph
+      POSTGRES_PASSWORD: recallgraph_dev_password
+    ports:
+      - "5438:5432"
+    volumes:
+      - recallgraph_pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recallgraph -d recallgraph"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  recallgraph_pgdata:
+

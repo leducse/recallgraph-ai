@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recallgraph-ai"
+version = "0.1.0"
+description = "Portfolio-grade AI engineering system for product-safety recall intelligence."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.32"]
+agents = ["langgraph>=0.2"]
+
+[project.scripts]
+recallgraph = "recallgraph_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

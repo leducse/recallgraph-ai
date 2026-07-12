@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case_id": "fire-burn-risk",
+      "question": "Which recalled products show fire or burn risk, and what evidence supports that?",
+      "expected_terms": ["fire", "burn", "overheat", "power bank"],
+      "expected_sources": ["cpsc"],
+      "min_citations": 1
+    },
+    {
+      "case_id": "undeclared-allergen-risk",
+      "question": "Are any recalls related to undeclared allergens or peanuts?",
+      "expected_terms": ["undeclared", "peanuts", "allergen", "granola"],
+      "expected_sources": ["openfda_food"],
+      "min_citations": 1
+    },
+    {
+      "case_id": "medical-device-operations",
+      "question": "What should an operations team review for medical device battery or infusion pump risks?",
+      "expected_terms": ["battery", "infusion", "pump", "therapy"],
+      "expected_sources": ["openfda_device"],
+      "min_citations": 1
+    }
+  ]
+}
+
